@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html;" />
+        <title>Ejercicio 15 - Informaci�n sobre eventos</title>
+
+        <style type="text/css">
+            body {font-family: arial, helvetica;}
+            #info {width:160px; border:thin solid silver; padding:.5em; position:fixed;}
+            #info h1 {margin: 0;}
+        </style>
+
+        <script type="text/javascript">
+            window.onload = function() {
+                document.onmousemove = obtenerPosicion;
+            }
+
+            function obtenerPosicion(evento) {
+                console.log("evento: ", evento);
+
+                // Cogemos las coordenadas del navegador:
+                var mensaje = new Array();
+
+                var x = 55;
+
+                mensaje[0] = "Ratón";
+                mensaje[1] = "Navegador [" + evento.clientX + ", " + evento.clientY + "]";
+                mensaje[2] = "Pantalla ["  + evento.screenX + ", " + evento.screenY + "]";
+                mensaje[3] = "Página [" + evento.pageX + ", " + evento.pageY + "]";
+
+                muestraInformacion(mensaje);
+            }
+
+            function muestraInformacion(mensaje) {
+                document.getElementById("info").innerHTML = '<h1>' + mensaje[0] + '</h1>';
+                
+                for (var i=1; i < mensaje.length; i++) {
+                    document.getElementById("info").innerHTML += '<p>' + mensaje[i] + '</p>';
+                }
+            }
+          
+					
+        </script>
+    </head>
+
+    <body>
+
+        <div id="info"></div>
+
+        <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+        <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+        <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+
+    </body>
+</html>

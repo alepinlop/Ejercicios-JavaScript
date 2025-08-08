@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8"/>
+		<title>Ejercicio Tablas. CREAR TABLAS V3</title>
+
+		<style>
+			.claseInput{
+				width: 3em;
+				margin: 0 .5em .5em 0;
+			}
+			#salMatriz{
+				margin-left:1em;
+			}
+		</style>
+
+		<script type="text/javascript">
+			var aNumeros = null;
+
+			window.onload = function() {
+				// Botón para generar la matriz
+				document.getElementById('btGenMatriz').onclick = function() {
+					var f = document.getElementById("nfilas").value;
+					var c = document.getElementById("ncolumnas").value;
+					generarMatriz(f, c);
+					document.getElementById("btLlenarMatriz").disabled = false;
+				};
+
+				// Botón para llenar la matriz
+				document.getElementById("btLlenarMatriz").onclick = function() {
+					llenarMatriz();
+				}
+
+				// Botón para llenar tabla
+				document.getElementById("btGenTabla").onclick = () => {
+					var f = parseInt(document.getElementById("nfilas").value);
+					var c = parseInt(document.getElementById("ncolumnas").value);
+					// Generamos el array de números:
+					aNumeros = generarArray(f, c);
+					// Ahora generamos la tabla:
+					generarTabla(aNumeros, document.getElementById("salMatriz"));
+				}
+
+			}
+
+			const generarMatriz = (f, c) => {
+				let contenedor = document.getElementById("salMatriz");
+				contenedor.innerHTML = ""; // Limpiar antes de generar
+
+				for (let i = 0; i < f; i++) {
+					for (let j = 0; j < c; j++) {
+						let input = document.createElement("input");
+						input.className = "claseInput";
+						contenedor.appendChild(input);
+					}
+					contenedor.appendChild(document.createElement("br"));
+				}
+			};
+
+			const llenarMatriz = () => {
+				let inputs = document.getElementsByClassName("claseInput");
+				Array.from(inputs).forEach(input => {
+					input.value = Math.floor(Math.random() * 999) + 1;
+					document.getElementById("btGenTabla").disabled = false;
+				});
+			};
+
+			const generarTabla = (arr, div) => {
+				// Llenamos el array con los datos de los inputs:
+				var input, index = 0,
+					tabla = document.getElementById("tabla"),
+					listaInputs = div.querySelectorAll("input");
+				tabla.innerHTML = ""; // Limpiar la tabla antes de hacer otra
+
+				for (var i = 0; i < arr.length; i++) {
+					for (var j = 0; j < arr[i].length; j++) {
+						arr[i][j] = parseInt(listaInputs[index].value);
+						index++;
+					}
+				}
+
+				console.log("aNumeros = ", arr);
+				// Ahora generamos la tabla:
+				document.getElementById("tabla").innerHTML = ""; // Limpiar la tabla antes de hacer otra
+				document.getElementById("tabla").appendChild(pintaTabla(arr));
+			}
+
+			const generarArray = (f, c) => {
+				let arr = new Array(f);
+				for (let i = 0; i < f; i++) {
+					arr[i] = new Array(c);
+				}
+				return arr;
+			};
+
+			const pintaTabla = (arr) => {
+				var tabla = document.createElement("table");
+				tabla.border = "1";
+				var fila;
+				arr.forEach(ele => {
+					fila = creaFila(ele, '');
+					tabla.appendChild(fila);
+				});
+				return tabla;
+			};
+
+			// Función para crear filas de la tabla
+			function creaFila(aCol, tipo) {
+				tipo = (tipo === "cabecera") ? "th" : "td";
+				var fila = document.createElement("tr");
+				aCol.forEach(e => {
+					var col = document.createElement(tipo);
+					col.textContent = e;
+					fila.appendChild(col);
+				});
+				return fila;
+			}
+
+		</script>
+
+
+	</head>
+
+	<body>
+		<br>
+		
+		<h2>Ejercicio Tablas. CREAR TABLAS V4</h2>
+		<h2>USAMOS UNA CLAUSURA</h2>
+		
+		<h3>Introducir el código javascript necesario, para que al pulsar sobre
+		el botón, se cree una tabla con un número fijo de filas y columnas. </h3>
+		
+		<h3>Ahora generamos la tabla con formato: "thead" y "tbody"</h3>
+		
+		<h3>Añadimos un evento (onclick en este caso) a cada una de las celdas de la tabla</h3>
+		
+		<br/>
+		<form>
+			<p>
+				<label for="nfilas">Introduce el número de filas:</label>
+				<input type="number" id="nfilas" value="4" min="1" max="1000" />
+				<br />
+				<label for="ncolumnas">Introduce el número de columnas:</label>
+				<input type="number" id="ncolumnas" value="5" min="1" max="1000" />
+			</p>
+			<p>
+				<button id = "btGenMatriz" type="button" onclick="Generar_Tabla()">
+					Generar Matriz de Inputs
+				</button>
+
+				<button id = "btLlenarMatriz" type="button" onclick="Generar_Tabla()">
+					Llenar Matriz de Inputs
+				</button>
+
+				<button type="button" id="btGenTabla" disabled>
+					Generar tabla
+				</button>
+			</p>
+		</form>
+		<br>
+
+		<div id="salMatriz">
+			Aquí se colocará la matriz que se cree dinámicamente con javascript.
+		</div>
+
+		<h3>
+			Filtro de tabla:
+		</h3>
+		
+		<p>
+			Mostrar solo números > 
+			<input type="number" id="nfiltroI" value="500" min="1" max="1000" style="width: 4em" />
+		</p>
+		
+		<div id="tabla">
+			(Aquí se colocará la tabla que se cree dinámicamente con javascript.)
+		</div>
+
+	</body>
+</html>

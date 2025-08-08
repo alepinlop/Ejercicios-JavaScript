@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+	<head>
+		<meta charset="UTF-8"/>
+		<title>Validar Formularios</title>
+		<style type="text/css">
+			span {
+				color: red;
+			}
+			
+		</style>
+		<script>
+
+			window.onload = function() {
+				document.getElementById("formulario_1").onsubmit = function(event) {
+					event.preventDefault(); // Evita el envío del formulario si hay errores
+
+					// Limpiar mensajes previos
+					document.querySelectorAll("span").forEach(span => span.innerHTML = "");
+
+					// Validar cada campo secuencialmente
+					if (!ValidarNombre()) return;
+					if (!ValidarApellidos()) return;
+					if (!ValidarDNI()) return;
+					if (!ValidarSexo()) return;
+					if (!ValidarFecha()) return;
+					if (!ValidarEstatura()) return;
+					if (!ValidarEstadoCivil()) return;
+					if (!ValidarBebidas()) return;
+					if (!ValidarCuentaCorriente()) return;
+					if (!ValidarSugerencia()) return;
+
+					alert("Formulario enviado con éxito.");
+					document.getElementById("formulario_1").submit();
+				};
+			};
+
+			// Funciones de validación individuales
+			function ValidarNombre() {
+				var nombre = document.getElementById("nombre").value.trim();
+				if (nombre.length < 2) {
+					document.getElementById("info_nombre").innerHTML = "El nombre debe tener al menos 2 caracteres.";
+					return false;
+				}
+				return true;
+			}
+
+			function ValidarApellidos() {
+				var apellidos = document.getElementById("apellidos").value.trim();
+				if (apellidos.length < 4) {
+					document.getElementById("info_apellidos").innerHTML = "Los apellidos deben tener al menos 4 caracteres.";
+					return false;
+				}
+				return true;
+			}
+
+			function ValidarDNI() {
+				var letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+				var dni = document.getElementById("dni").value;
+				var infoDNI = document.getElementById("info_dni");
+
+				if (dni.length == 9) {
+					//Obtenemos el numero:
+					var numero = dni.substring(0, 8);
+
+					//Hacemos el modulo del numero y 23:
+
+					//Comparamos letras[restoDivision] == última letra dni;
+					var res = letras[numero % 23] == dni[8].toUpperCase(); // Auxiliar para validar si la letra del DNI es correcta.
+					if (res == false) {
+						infoDNI.innerHTML = "La letra del DNI es incorrecta";
+						return false;
+					}
+				} else {
+					infoDNI.innerHTML = "El DNI debe tener 9 caracteres.";
+					return false;
+				}
+
+				return true;
+			}
+
+			function ValidarSexo() {
+				var sexo = document.querySelector('input[name="sexo"]:checked');
+				if (!sexo) {
+					document.getElementById("info_sexo").innerHTML = "Seleccione una opción sexual.";
+					return false;
+				}
+				return true;
+			}
+
+			function ValidarFecha() {
+				var ano = document.getElementById("f_ano").value;
+				var mes = document.getElementById("f_mes").value - 1; // Restamos 1 porque los meses en JavaScript van de 0 a 11
+				var dia = document.getElementById("f_dia").value;
+				var valor = new Date(ano, mes, dia);
+				var infoFecha = document.getElementById("info_fecha");
+
+
+				console.log("Fecha introducida: ", valor);
+				console.log("Getday: ", valor.getDate());
+				console.log("GetMonth: ", valor.getMonth());
+				console.log("GetFullYear: ", valor.getFullYear());
+
+				if (dia != valor.getDate() || mes != valor.getMonth() || ano != valor.getFullYear()) {
+					infoFecha.innerHTML = "La fecha no es correcta.";
+					return false;
+				}
+
+				return true;
+			}
+
+			function ValidarEstatura() {
+				var estatura = document.getElementById("estatura").value.trim();
+				var info = document.getElementById("info_estatura");
+
+				// Convertir a número flotante
+				var numero = parseFloat(estatura);
+
+				// Verificar si es un número válido y está en el rango correcto
+				if (isNaN(numero)) {
+					info.innerHTML = "Ingrese una estatura válida(Ej: 1.75).";
+					return false;
+				}
+
+				info.innerHTML = ""; // Limpiar el mensaje de error si la validación es correcta
+				return true;
+			}
+
+
+			function ValidarEstadoCivil() {
+				var estado = document.getElementById("estado_civil").value;
+				if (estado.value === "-1") {
+					document.getElementById("info_estado_civil").innerHTML = "Seleccione un estado civil.";
+					return false;
+				}
+				return true;
+			}
+
+			function ValidarBebidas() {
+				var seleccionadas = document.querySelectorAll('input[name="bebidas"]:checked').length;
+				if (seleccionadas < 3) {
+					document.getElementById("info_bebidas").innerHTML = "Seleccione al menos 3 bebidas.";
+					return false;
+				}
+				return true;
+			}
+
+			function ValidarCuentaCorriente() {
+				var ccc = document.getElementById("ccc").value.trim();
+				var regexCCC = /^\d{20}$/; // 20 dígitos sin espacios
+				if (!regexCCC.test(ccc)) {
+					document.getElementById("info_ccc").innerHTML = "Ingrese un número de cuenta válido (20 dígitos sin espacios).";
+					return false;
+				}
+				return true;
+			}
+
+			function ValidarSugerencia() {
+				var sugerencia = document.getElementById("sugerencia").value.trim();
+				if (sugerencia.length === 0) {
+					document.getElementById("info_sugerencia").innerHTML = "Por favor, escriba una sugerencia.";
+					return false;
+				}
+				return true;
+			}
+
+			
+		
+			
+		</script>
+	</head>
+
+	<body>
+
+		<h1>Ejercicio Validación de Formularios</h1>
+		<form id="formulario_1">
+		<p>
+			<h3>Formulario de Registro:</h3>
+			<label for="nombre">Nombre: </label>
+			<input type="text" name="nombre" id="nombre" maxlength="25" size="15" />
+			<span id="info_nombre"></span>
+			<div>(Mínimo 2 letras)</div>
+			<br><br>
+			
+			<label for="apellidos">Apellidos: </label>
+			<input type="text" name="apellidos" id="apellidos" maxlength="50" size="25" />
+			<span id="info_apellidos"></span>
+			<div>(Mínimo 4 letras)</div>
+			<br><br>
+			
+			<label for="dni">NIF: </label>
+			<input type="text" name="dni" id="dni" maxlength="9" size="9" />
+			<span id="info_dni"></span>
+			<br><br><br>
+			
+      		
+			
+			<label>Sexo: </label>
+      <input type="radio" name="sexo" value="femenino" />
+      <label for="femenino">Femenino</label>
+			<input type="radio" name="sexo" value="masculino" />
+			<label for="masculino">Masculino</label>
+			<input type="radio" name="sexo" value="ni_me_acuerdo" />
+			<label for="ni_me_acuerdo">hace tanto que ni me acuerdo</label>
+      <span id="info_sexo"></span>
+			<br><br><br>
+			
+			
+			
+			<label for="f_dia">Fecha: </label>
+      <input type="text" id="f_dia" maxlength="2" size="1" /> / 
+      <input type="text" id="f_mes" maxlength="2" size="1" /> / 
+      <input type="text" id="f_ano" maxlength="4" size="3" /> (dd/mm/aaaa) 
+      <span id="info_fecha"></span>
+      <br><br><br>
+			
+			
+			
+			<label for="estatura">Estatura (en metros): </label>
+			<input type="text" id="estatura" size="5" maxlength="7"> 
+			<span id="info_estatura"></span>
+			<br><br><br>
+			
+			
+			<label for="estado_civil">Estado Civil: </label>
+      <select id="estado_civil"><span id="info_estado_civil"></span>
+      	<option value="-1">Selecciona una opción</option>
+      	<option value="1">Soltera/o</option>
+      	<option value="2">Casada/o</option>
+      	<option value="3">Separada/o</option>
+      	<option value="4">Divorciada/o</option>
+      	<option value="5">Pareja de hecho</option>
+      	<option value="6">En la gloria</option>
+      	<option value="7">Es complicado!!!!</option>
+      </select> 
+			<span id="info_estado_civil"></span>
+      <br><br><br>
+			
+			
+			<div>Preferencias en zumos de cebada: </div>
+			
+			<ul>
+				<li>
+					<input type="checkbox" name="bebidas" value="paulaner" />
+					<label>Paulaner</label>
+				</li>
+				<li>
+					<input type="checkbox" name="bebidas" value="coronita" />
+					<label>Coronita</label>
+				</li>
+				<li>
+					<input type="checkbox" name="bebidas" value="cruzcampo" />
+					<label>Cruzcampo</label>
+				</li>
+				<li>
+					<input type="checkbox" name="bebidas" value="desperados" />
+					<label>Desperados</label>
+				</li>
+				<li>
+					<input type="checkbox" name="bebidas" value="grimbergen" />
+					<label>Grimbergen optimo bruno</label>
+				</li>
+				<li>
+					<input type="checkbox" name="bebidas" value="judas" />
+					<label>Judas</label>
+				</li>
+				<li>
+					<input type="checkbox" name="bebidas" value="lucifer" />
+					<label>Lucifer</label>
+				</li>
+				<li>
+					<input type="checkbox" name="bebidas" value="ambar" />
+					<label>Ambar Export</label>
+				</li>
+			</ul>
+      <span id="info_bebidas"></span>
+			<div>(Mínimo 3 opciones)</div>
+      <br><br>
+			
+			
+			<label for="cc">Número Cuenta Corriente: </label>
+			<input type="text" name="ccc" id="ccc" maxlength="20" size="22" /> 
+      <span id="info_ccc"></span>
+			<div>(20 dígitos sin blancos)</div>
+			<br><br><br>
+			
+      
+      <label for="sugerencia">Alguna sugerencia: </label>
+      <textarea id="sugerencia" name="sugerencia"></textarea>
+			<span id="info_sugerencia"></span>
+      <br><br>
+		</p>
+		<p><b>Todos los campos son obligatorios.</b></p>
+		<br>
+		<p>
+			<input type="submit" value="ENVIAR" >
+			<br><br>
+			<input type="reset" value="Limpiar">
+			
+		</p>
+		</form>
+	</body>
+</html>
+
+

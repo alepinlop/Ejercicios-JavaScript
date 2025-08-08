@@ -1,0 +1,25 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      <title>El primer script</title>
+      <script type="text/javascript">
+		// Completar las condiciones de los if del siguiente script para que los mensajes
+        // de los alert() se muestren siempre de forma correcta:
+
+        var numero = prompt("Introduce un número para calcular su factorial");
+        var factorial = 1;
+        
+        for (i = 0; i < numero; i++) {
+            factorial = factorial * (numero - i);
+        }
+
+        alert ("El factorial de " + numero + " es " + factorial);
+
+	  </script>
+   </head>
+   <body>
+			<p>Esta página muestra como calcular el factorial de un número entero n con bucle for</p>
+   </body>
+</html>

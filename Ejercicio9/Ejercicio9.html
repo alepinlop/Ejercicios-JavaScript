@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      <title>Ejercicio 9</title>
+      <script type="text/javascript">
+		/* Definir una función que muestre información sobre una cadena de texto que se le pasa
+        como argumento. A partir de la cadena que se le pasa, la función determina si esa cadena
+        está formada sólo por mayúsculas, sólo por minúsculas o por una mezcla de ambas.
+        */
+
+        var oracion = prompt("Introduce una frase para saber si está formada por sólo mayúsculas, minúsculas o ambas");
+        mayusMinusAmbas(oracion);
+
+        function mayusMinusAmbas(oracion) {
+            var resultado = "La cadena \""+oracion+"\" ";
+
+            if (oracion == oracion.toUpperCase()) {
+                resultado += " está formada sólo por mayúsculas";
+            } else if (oracion == oracion.toLowerCase()) {
+                resultado += " esta formada sólo por minúsculas";
+            } else {
+                resultado += "está formado por mayúsculas y minúsculas";
+            }
+
+            return resultado;
+        }
+
+        alert(mayusMinusAmbas(oracion));
+
+	  </script>
+   </head>
+   <body>
+			<p>Esta página realiza una función para calcular si una oración tiene sólo mayúsculas, minúsculas o ambas.</p>
+   </body>
+</html>

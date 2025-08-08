@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+	<head>
+		<meta charset="UTF-8"/>
+		<title>Validar Formularios</title>
+		<style type="text/css">
+			span {
+				color: red;
+			}
+			
+		</style>
+		<script src="https://educacionadistancia.juntadeandalucia.es/centros/sevilla/pluginfile.php/360295/mod_folder/content/0/Utilidades.js"></script>
+		<script>
+
+
+				function ValidarFormulario() {
+					correcto = true;
+					// Limpiar mensajes previos
+					document.querySelectorAll("span").forEach(span => span.innerHTML = "");
+
+					var nombre = document.getElementById("nombre").value;
+					var dni = document.getElementById("dni").value;
+					var sexo = document.getElementById("sexo");
+					var sugerencia = document.getElementById("sugerencia");
+
+					var infoNombre = document.getElementById("info_nombre");
+					var infoDNI = document.getElementById("info_dni");
+					var infoSexo = document.getElementById("info_sexo");
+					var infoSugerencia = document.getElementById("info_sugerencia");
+
+					alert("paso 1");
+
+					// Valido el nombre
+					if (nombre.length <= 1) {
+						infoNombre.innerHTML = "El nombre debe tener al menos 2 caracteres.";
+						correcto = false;
+					}
+
+					alert("paso 2");
+
+					// Valido el DNI
+					var letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+					var dni = document.getElementById("dni").value;
+
+					alert("paso 3");
+
+					if (dni.length == 9) {
+						//Obtenemos el numero:
+						var numero = dni.substring(0, 8);
+
+						//Hacemos el modulo del numero y 23:
+
+						//Comparamos letras[restoDivision] == última letra dni;
+						var res = letras[numero % 23] == dni[8].toUpperCase(); // Auxiliar para validar si la letra del DNI es correcta.
+						if (res == false) {
+							infoDNI.innerHTML = "La letra del DNI es incorrecta";
+							correcto = false;
+						}
+					} else {
+						infoDNI.innerHTML = "El DNI debe tener 9 caracteres.";
+						correcto = false;
+					}
+
+					alert("paso 4");
+
+					// Validamos el sexo
+					if (sexo.value == "") {
+						infoSexo.innerHTML = "Necesita introducir una opción sexual";
+						correcto = false;
+					}
+
+					alert("paso 5");
+
+					// Validamos las observaciones
+					if (sugerencia.value.trim().length == 0) {
+						infoSugerencia.innerHTML = "Por favor, sugiere algo.";
+						correcto = false;
+					}
+
+					alert("paso 6");
+
+					return correcto;
+
+				}
+
+				function PermiteSoloLetrasEspacios(e) {
+					console.log("evento: ", e);
+					console.log("window.event: ", window.event);
+
+					var c = e.charCode || window.event.keyCode;
+					console.log("c: " + c);
+
+					// Restringo las letras minúsculas, mayúsculas y espacio.
+					return (((c >= 65) && (c <= 90)) || ((c >= 97) && (c <= 122)) || c == 32);
+				}
+
+			window.onload = function() {
+				// Validación del formulario:
+				document.getElementById("formulario_1").onsubmit = ValidarFormulario;
+
+				// Restricciones de entrada
+				document.getElementById("nombre").onkeypress = PermiteSoloLetrasEspacios;
+			}		
+			
+			
+		</script>
+	</head>
+
+	<body>
+
+		<h1>Ejercicio Validación de Formularios</h1>
+		<form id="formulario_1">
+		<p>
+			<h3>Formulario de Registro:</h3>
+			<label for="nombre">Nombre: </label>
+			<input type="text" name="nombre" id="nombre" maxlength="25" size="15" />
+			<span id="info_nombre"></span>
+			<div>(Mínimo 2 letras)</div>
+			<br><br>
+			
+			<label for="dni">NIF: </label>
+			<input type="text" name="dni" id="dni" maxlength="9" size="9" />
+			<span id="info_dni"></span>
+			<br><br><br>
+			
+      <label>Sexo: </label>
+			<select id="sexo">
+				<option value="">Selecciona una opción</option>
+				<option value="F">Femenino</option>
+				<option value="M">Masculino</option>
+				<option value="Y">Ya quisiera yo</option>
+			</select>
+			<span id="info_sexo"></span>
+      
+      <br><br><br>
+      <label for="sugerencia">Alguna sugerencia: </label>
+      <textarea id="sugerencia" name="sugerencia"></textarea>
+			<span id="info_sugerencia"></span>
+      <br><br>
+		</p>
+		<p><b>Todos los campos son obligatorios.</b></p>
+		<br>
+		<p>
+			<input type="submit" value="ENVIAR">
+			<br><br>
+			<input type="reset" value="Limpiar">
+			
+		</p>
+		</form>
+	</body>
+</html>
+
+

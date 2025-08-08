@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+	<head>
+		<meta charset="UTF-8"/>
+		<title>Validar Formularios</title>
+		<style type="text/css">
+			span {
+				color: red;
+			}
+			
+		</style>
+
+		<script>
+
+			function ValidarFormulario() {
+				correcto = true; // Variable para controlar si el formulario es válido.
+				// Limpiar mensajes previos
+				document.querySelectorAll("span").forEach(span => span.innerHTML = "");
+
+				// Definiciones
+
+				var nombre = document.getElementById("nombre").value;
+				var apellidos = document.getElementById("apellidos").value;
+				var dni = document.getElementById("dni").value;
+				var sexo = document.getElementById("sexo");
+				var sugerencia = document.getElementById("sugerencia");
+				var dia = document.getElementById("f_dia").value;
+				var mes = document.getElementById("f_mes").value;
+				var ano = document.getElementById("f_ano").value;
+
+				var infoNombre = document.getElementById("info_nombre");
+				var infoApellidos = document.getElementById("info_apellidos");
+				var infoDNI = document.getElementById("info_dni");
+				var infoSexo = document.getElementById("info_sexo");
+				var infoSugerencia = document.getElementById("info_sugerencia");
+				var infoFecha = document.getElementById("info_fecha");
+
+				// Valido el nombre
+				if (nombre.length <= 1) {
+					infoNombre.innerHTML = "El nombre debe tener al menos 2 caracteres.";
+					correcto = false;
+				}
+
+				// Valido los apellidos
+				if (apellidos.length <= 3) {
+					infoApellidos.innerHTML = "El apellido debe tener al menos 4 caracteres.";
+					correcto = false;
+				}
+
+				// Valido el DNI
+				var letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+				var dni = document.getElementById("dni").value;
+
+				if (dni.length == 9) {
+					//Obtenemos el numero:
+					var numero = dni.substring(0, 8);
+
+					//Hacemos el modulo del numero y 23:
+
+					//Comparamos letras[restoDivision] == última letra dni;
+					var res = letras[numero % 23] == dni[8].toUpperCase(); // Auxiliar para validar si la letra del DNI es correcta.
+					if (res == false) {
+						infoDNI.innerHTML = "La letra del DNI es incorrecta";
+						correcto = false;
+					}
+				} else {
+					infoDNI.innerHTML = "El DNI debe tener 9 caracteres.";
+					correcto = false;
+				}
+
+				// Validamos el sexo
+				if (sexo.value == "") {
+					infoSexo.innerHTML = "Necesita introducir una opción sexual";
+					correcto = false;
+				}
+
+				// Validamos las observaciones
+				if (sugerencia.value.trim().length == 0) {
+					infoSugerencia.innerHTML = "Por favor, sugiere algo.";
+					correcto = false;
+				}
+				
+				// Muy largo y complicado
+				/*// Validamos que los valores de la fecha no estén vacíos
+				if (dia === "" || mes === "" || ano === "") {
+					document.getElementById("info_fecha").innerHTML = "Completa todos los campos de la fecha.";
+					return null;
+				}
+
+				// Validar el rango de mes
+				if (mes < 1 || mes > 12) {
+					infoFecha.innerHTML = "El mes debe estar entre 1 y 12.";
+					return null;
+				}
+
+				// Validar el rango de día según el mes y el año
+				var diasPorMes = [31, (EsBisiesto(ano) ? 29 : 28), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+				if (dia < 1 || dia > diasPorMes[mes - 1]) {
+					infoFecha.innerHTML = `El día debe estar entre 1 y ${diasPorMes[mes - 1]} para el mes seleccionado.`;
+					return null;
+				}*/
+
+				// Validamos la fecha
+				var ano = document.getElementById("f_ano").value;
+				var mes = document.getElementById("f_mes").value - 1; // Restamos 1 porque los meses en JavaScript van de 0 a 11
+				var dia = document.getElementById("f_dia").value;
+				var valor = new Date(ano, mes, dia);
+
+
+				console.log("Fecha introducida: ", valor);
+				console.log("Getday: ", valor.getDate());
+				console.log("GetMonth: ", valor.getMonth());
+				console.log("GetFullYear: ", valor.getFullYear());
+
+				if (dia != valor.getDate() || mes != valor.getMonth() || ano != valor.getFullYear()) {
+					infoFecha.innerHTML = "La fecha no es correcta.";
+					correcto = false;
+				}
+
+				return correcto;
+			}
+
+			window.onload = function() {
+				// Validación del formulario:
+				document.getElementById("formulario_1").onsubmit = ValidarFormulario;
+			}
+			
+					
+		</script>
+	</head>
+
+	<body>
+
+		<h1>Ejercicio Validación de Formularios</h1>
+		<form id="formulario_1">
+		<p>
+			<h3>Formulario de Registro:</h3>
+			<label for="nombre">Nombre: </label>
+			<input type="text" name="nombre" id="nombre" maxlength="25" size="15" />
+			<span id="info_nombre"></span>
+			<div>(Mínimo 2 letras)</div>
+			<br><br>
+			
+			<label for="apellidos">Apellidos: </label>
+			<input type="text" name="apellidos" id="apellidos" maxlength="50" size="25" />
+			<span id="info_apellidos"></span>
+			<div>(Mínimo 4 letras)</div>
+			<br><br>
+			
+			<label for="dni">NIF: </label>
+			<input type="text" name="dni" id="dni" maxlength="9" size="9" />
+			<span id="info_dni"></span>
+			<br><br><br>
+			
+      <label>Sexo: </label>
+			<select id="sexo">
+				<option value="">Selecciona una opción</option>
+				<option value="F">Femenino</option>
+				<option value="M">Masculino</option>
+				<option value="Y">Ya quisiera yo</option>
+			</select>
+			<span id="info_sexo"></span>
+			<br><br><br>
+			
+			<label for="f_dia">Fecha: </label>
+      <input type="text" id="f_dia" maxlength="2" size="1" /> / 
+      <input type="text" id="f_mes" maxlength="2" size="1" /> / 
+      <input type="text" id="f_ano" maxlength="4" size="3" /> (dd/mm/aaaa) 
+      <span id="info_fecha"></span>
+      <br><br><br>
+      
+      <label for="sugerencia">Alguna sugerencia: </label>
+      <textarea id="sugerencia" name="sugerencia"></textarea>
+			<span id="info_sugerencia"></span>
+      <br><br>
+		</p>
+		<p><b>Todos los campos son obligatorios.</b></p>
+		<br>
+		<p>
+			<input type="submit" value="ENVIAR" >
+			<br><br>
+			<input type="reset" value="Limpiar">
+			
+		</p>
+		</form>
+	</body>
+</html>
+
+

@@ -1,0 +1,46 @@
+<!--
+Crear un array llamado meses y que almacene el nombre de los doce meses del año. Mostrar
+por pantalla los doce nombres utilizando la función alert().
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      <title>El primer script</title>
+      <script type="text/javascript">
+		var valores = [true, 5, false, "hola", "adios", 2];
+
+        // Cuál de los 2 elementos de texto es mayor
+        var resultado = valores[3] > valores[4];
+        alert(valores[3] + " es mayor que " + valores[4] + ": " +resultado);
+
+        // Utilizando exclusivamente los dos valores booleanos del array, determinar los
+        // operadores necesarios para obtener un resultado true y otro resultado false.
+        var resTrue = valores[0] && valores[2];
+        alert(valores[0] + " AND " + valores[2] + " es " + resTrue);
+
+        var resFalse = valores[0] || valores[2];
+        alert(valores[0] + " OR " + valores[2] + " es " + resFalse);
+
+        // Determinar el resultado de las cinco operaciones matemáticas realizadas 
+        // con los dos elementos numéricos.
+
+        var suma = valores[1] + valores[5];
+        var resta = valores[1] - valores[5];
+        var mult = valores[1] * valores[5];
+        var div = valores[1] / valores[5];
+        var mod = valores[1] % valores[5];
+
+        alert (valores[1] + " + " + valores[5] + " = " + suma);
+        alert (valores[1] + " - " + valores[5] + " = " + resta);
+        alert (valores[1] + " * " + valores[5] + " = " + mult);
+        alert (valores[1] + " / " + valores[5] + " = " + div);
+        alert (valores[1] + " mod " + valores[5] + " = " + mod);
+
+	  </script>
+   </head>
+   <body>
+			<p>Esta página muestra el uso básico de los operadores</p>
+   </body>
+</html>

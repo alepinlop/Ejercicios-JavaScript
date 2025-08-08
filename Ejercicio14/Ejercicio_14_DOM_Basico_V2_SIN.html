@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html;" />
+        <title>Ejercicio 14 - DOM b�sico y atributos XHTML</title>
+
+        <script type="text/javascript">
+
+            function mostrarOcultar() {
+                console.log("this = ", this);
+
+                console.log("this.id = ", this.id);
+
+                var arId = this.id.split("_");
+                console.log("arId = ", arId);
+
+                var numero = arId[1];
+                console.log("numero = ", numero);
+                var idCont = "contenidos_" + numero;
+
+                if (this.innerHTML == "Ocultar contenidos") {
+                    document.getElementById(idCont).style.display = "none";
+                    this.innerHTML = "Mostrar contenidos";
+                } else {
+                    document.getElementById(idCont).style.display = "block";
+                    this.innerHTML = "Ocultar contenidos";
+                }
+            }
+
+            window.onload = function() {
+
+                var enlaces = document.getElementsByTagName("a");
+
+                for (var i = 0; i < enlaces.length; i++) {
+                    enlaces[i].onclick = mostrarOcultar;
+                }
+
+            }
+           
+        </script>
+    </head>
+
+    <body>
+
+        <p id="contenidos_1">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Sed mattis enim vitae orci. Phasellus libero. Maecenas nisl arcu, consequat congue, commodo nec, commodo ultricies, turpis. Quisque sapien nunc, posuere vitae, rutrum et, luctus at, pede. Pellentesque massa ante, ornare id, aliquam vitae, ultrices porttitor, pede. Nullam sit amet nisl elementum elit convallis malesuada. Phasellus magna sem, semper quis, faucibus ut, rhoncus non, mi. Duis pellentesque, felis eu adipiscing ullamcorper, odio urna consequat arcu, at posuere ante quam non dolor. Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Duis scelerisque.</p>
+        <a id="enlace_1" href="#">Ocultar contenidos</a>
+
+        <br/>
+
+        <p id="contenidos_2">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Sed mattis enim vitae orci. Phasellus libero. Maecenas nisl arcu, consequat congue, commodo nec, commodo ultricies, turpis. Quisque sapien nunc, posuere vitae, rutrum et, luctus at, pede. Pellentesque massa ante, ornare id, aliquam vitae, ultrices porttitor, pede. Nullam sit amet nisl elementum elit convallis malesuada. Phasellus magna sem, semper quis, faucibus ut, rhoncus non, mi. Duis pellentesque, felis eu adipiscing ullamcorper, odio urna consequat arcu, at posuere ante quam non dolor. Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Duis scelerisque.</p>
+        <a id="enlace_2" href="#">Ocultar contenidos</a>
+
+        <br/>
+
+        <p id="contenidos_3">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Sed mattis enim vitae orci. Phasellus libero. Maecenas nisl arcu, consequat congue, commodo nec, commodo ultricies, turpis. Quisque sapien nunc, posuere vitae, rutrum et, luctus at, pede. Pellentesque massa ante, ornare id, aliquam vitae, ultrices porttitor, pede. Nullam sit amet nisl elementum elit convallis malesuada. Phasellus magna sem, semper quis, faucibus ut, rhoncus non, mi. Duis pellentesque, felis eu adipiscing ullamcorper, odio urna consequat arcu, at posuere ante quam non dolor. Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Duis scelerisque.</p>
+        <a id="enlace_3" href="#">Ocultar contenidos</a>
+
+    </body>
+</html>
